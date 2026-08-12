@@ -1,8 +1,8 @@
-# wispr-flow-linux-helper
+# Wispr Flow Omarchy Helper
 
-> Standalone repo (`github.com/wispr-flow-linux/helper`), split out of the
-> `wispr-flow-linux` monorepo. Tagged `v*` releases publish prebuilt
-> `wispr-flow-linux-helper-x86_64` and `wispr-flow-linux-helper-aarch64`
+> Fork of `github.com/wispr-flow-linux/helper`. Tagged `v*` releases publish
+> prebuilt `wispr-flow-linux-helper-x86_64` and
+> `wispr-flow-linux-helper-aarch64`
 > binaries as Release assets, which the main `wispr-flow-linux` package build
 > downloads instead of compiling the helper itself.
 
@@ -17,7 +17,7 @@ The Wayland backend injects via an **in-process `/dev/uinput` virtual keyboard**
 into a focused native KDE Plasma Wayland app.
 
 **Contract is the source of truth:**
-[`docs/reference/ipc-contract.md`](https://github.com/wispr-flow-linux/wispr-flow-linux/blob/main/docs/reference/ipc-contract.md)
+[`docs/reference/ipc-contract.md`](https://github.com/wispr-flow-omarchy/wispr-flow-omarchy/blob/main/docs/reference/ipc-contract.md)
 (+ `keycodes.json`, `commands.json`), kept in the main `wispr-flow-linux` repo.
 Recovered directly from the shipped Electron bundle — not guessed.
 
