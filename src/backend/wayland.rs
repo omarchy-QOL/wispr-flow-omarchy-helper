@@ -99,14 +99,13 @@ impl WaylandBackend {
 
 impl Backend for WaylandBackend {
     fn paste_text(&mut self, text: &str, html: Option<&str>) -> Result<()> {
-        // Offer text/plain (+ text/html when supplied), like the Windows helper's
-        // dual-format clipboard, then synthesize Ctrl+V.
+        // Offer text/plain (+ text/html when supplied), then paste it.
         self.clipboard_set_rich(text, html)?;
-        // Let the new selection owner register before Ctrl+V reads it.
+        // Let the new selection owner register before the paste chord reads it.
         std::thread::sleep(std::time::Duration::from_millis(30));
-        let ctrl = keymap::flag_to_evdev("Control").unwrap();
+        let modifier = keymap::flag_to_evdev(super::paste_modifier()?).unwrap();
         let v = keymap::vk_to_evdev(b'V' as u32).ok_or("no evdev for V")?;
-        self.uinput.chord(v, &[ctrl])
+        self.uinput.chord(v, &[modifier])
     }
 
     fn simulate_key_press(&mut self, keycode_vk: u32, flags: &[String]) -> Result<()> {

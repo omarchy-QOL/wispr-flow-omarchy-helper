@@ -38,6 +38,10 @@ Recovered directly from the shipped Electron bundle — not guessed.
 `detect()` picks Wayland when `$WAYLAND_DISPLAY` is set and `/dev/uinput` is
 writable, else X11 (`$DISPLAY`), else a no-op stub.
 
+`PasteText` defaults to `Ctrl+V`. Omarchy builds set
+`WISPR_LINUX_HELPER_PASTE_CHORD=super+v` so its universal paste binding can send
+the focused application its native paste chord.
+
 Design choice: unhandled commands are ACK'd as safe no-ops so the unmodified app
 stays healthy instead of relaunch-looping the helper. See `src/main.rs` dispatch.
 

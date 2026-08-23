@@ -18,6 +18,17 @@ pub mod x11;
 
 pub type Result<T> = std::result::Result<T, String>;
 
+const PASTE_CHORD_ENV: &str = "WISPR_LINUX_HELPER_PASTE_CHORD";
+
+pub(crate) fn paste_modifier() -> Result<&'static str> {
+    match std::env::var(PASTE_CHORD_ENV) {
+        Ok(value) if value.eq_ignore_ascii_case("super+v") => Ok("Super"),
+        Ok(value) => Err(format!("unsupported {PASTE_CHORD_ENV}: {value}")),
+        Err(std::env::VarError::NotPresent) => Ok("Control"),
+        Err(error) => Err(format!("invalid {PASTE_CHORD_ENV}: {error}")),
+    }
+}
+
 /// Channel a backend uses to push **helper-initiated** events to fd 3 (e.g.
 /// `AppInfoUpdate` focus events). A single writer thread owns fd 3 and drains
 /// this, so emitting from any thread (e.g. the KWin zbus dispatcher) is safe.
@@ -51,7 +62,7 @@ pub struct RunningApp {
 }
 
 pub trait Backend: Send {
-    /// `PasteText`: set the clipboard to `text` (+ optional `html`) and synthesize Ctrl+V.
+    /// `PasteText`: set the clipboard to `text` (+ optional `html`) and paste it.
     fn paste_text(&mut self, text: &str, html: Option<&str>) -> Result<()>;
 
     /// `SimulateKeyPress`: `keycode` is a **Windows VK code** (see keymap.rs); `flags`
