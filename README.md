@@ -1,3 +1,14 @@
+> [!IMPORTANT]
+> **Archived: Wispr Flow now ships official Linux releases.** Install the
+> official app instead of this unofficial port:
+>
+> ```bash
+> curl -fsSL https://dl.wisprflow.com/linux/install.sh | bash
+> ```
+>
+> See the [announcement](https://wisprflow.ai/post/flow-on-linux). This
+> repository is kept read-only for reference.
+
 # wispr-flow-linux-helper
 
 > Standalone repo (`github.com/wispr-flow-linux/helper`), split out of the
